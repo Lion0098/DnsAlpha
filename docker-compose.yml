@@ -1,0 +1,25 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: dnsalpha
+      POSTGRES_PASSWORD: change-me-dnsalpha
+      POSTGRES_DB: dnsalpha
+    volumes:
+      - dnsalpha-pg:/var/lib/postgresql/data
+    restart: unless-stopped
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgres://dnsalpha:change-me-dnsalpha@db:5432/dnsalpha
+      BETTER_AUTH_SECRET: change-me-to-a-long-random-string
+      BETTER_AUTH_URL: http://localhost:8080
+      HOST: 0.0.0.0
+      PORT: "8080"
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+    restart: unless-stopped
+volumes:
+  dnsalpha-pg:

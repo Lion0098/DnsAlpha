@@ -1,0 +1,17 @@
+node_modules
+.output
+.vercel
+dist
+.nitro
+*.log
+.grok/preview.pid
+.grok/preview.log
+.DS_Store
+.env
+.env.*
+screenshots
+artifacts
+
+.grok/skills
+.grok/references
+.grok/status
